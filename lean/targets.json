@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224650-8B96-MatharMaximumNonBondingDominoPackingConjectureTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\bar d(r,c)=\\max\\{d:D(r,c,d)>0\\}$ be the maximum number of non-bonding dominoes that can be placed on an $r\\times c$ rectangular board. Mathar conjectured that for every pair of positive integers $r,c$ such that either $r\\equiv 2\\pmod 4$ and $c$ is odd, or $c\\equiv 2\\pmod 4$ and $r$ is odd, one has\n$$\\bar d(r,c)=\\frac{rc}{4}+\\frac12.$$\n\nThe conjecture is false as stated. On a $14\\times 1$ board, five dominoes fit by starting them in rows $1,4,7,10,13$. Six would require at least seventeen rows because there must be an empty row between consecutive dominoes. Thus $\\bar d(14,1)=5$, while the conjectured expression gives $4$.",
+          "title": "Mathar’s Conjecture Two on maximum non-bonding domino packing",
+          "value": "The conjecture asks for an exact packing maximum on rectangular grids with prescribed side parities. The counterexample shows that the regular packing in the paper does not always attain the maximum on that domain."
+        },
+        "zh": {
+          "statement": "设 $\\bar d(r,c)=\\max\\{d:D(r,c,d)>0\\}$ 为 $r\\times c$ 矩形棋盘上可摆放的非共边骨牌的最大块数。Mathar 猜想，对任意正整数 $r,c$，若 $r\\equiv 2\\pmod 4$ 且 $c$ 为奇数，或 $c\\equiv 2\\pmod 4$ 且 $r$ 为奇数，则\n$$\\bar d(r,c)=\\frac{rc}{4}+\\frac12.$$\n\n原猜想有反例。在 $14\\times 1$ 的棋盘上，分别从第 $1,4,7,10,13$ 行开始可摆放五块骨牌。相邻的两块骨牌之间必须隔一空行，六块骨牌至少需要十七行。因此 $\\bar d(14,1)=5$，而猜想公式给出 $4$。",
+          "title": "Mathar 关于非共边骨牌最大摆放数的猜想二",
+          "value": "这条猜想考察边长满足指定奇偶条件的矩形棋盘上的精确最大摆放数。反例表明，论文中的规则摆法在该范围内未必达到最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard J. Mathar"
+        ],
+        "locator": "Section Three, page twelve, Conjecture Two. Definition One is on page one, and Definition Two and Equation Four are on page two.",
+        "path": "README.md",
+        "prior_credit": "Richard J. Mathar posed the conjecture and gave a regular packing in Figure Three. His exact single-column formula in Equation Seven yields a counterexample to the conjecture as stated.",
+        "revision": "f93391b85bd7d7e95bf19dac2a5d55a3194d3c6b",
+        "sha256": "614b59c00f1b599be01b7614b99f5df679e5035614e653a8ab08d9c195d0aff5"
+      },
+      "state": "preparing",
+      "target_digest": "b7fd45a075fc12d2e6b2158085458fd7623ed5b80da754d52649536421974053"
+    }
+  }
 }
