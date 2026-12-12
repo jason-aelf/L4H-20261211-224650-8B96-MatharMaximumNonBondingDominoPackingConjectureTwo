@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $\\bar d(r,c)=\\max\\{d:D(r,c,d)>0\\}$ be the maximum number of non-bonding dominoes that can be placed on an $r\\times c$ rectangular board. Mathar conjectured that for every pair of positive integers $r,c$ such that either $r\\equiv 2\\pmod 4$ and $c$ is odd, or $c\\equiv 2\\pmod 4$ and $r$ is odd, one has\n$$\\bar d(r,c)=\\frac{rc}{4}+\\frac12.$$\n\nThe conjecture is false as stated. On a $14\\times 1$ board, five dominoes fit by starting them in rows $1,4,7,10,13$. Six would require at least seventeen rows because there must be an empty row between consecutive dominoes. Thus $\\bar d(14,1)=5$, while the conjectured expression gives $4$.",
@@ -28,11 +28,11 @@
         "authors": [
           "Richard J. Mathar"
         ],
-        "locator": "Section Three, page twelve, Conjecture Two. Definition One is on page one, and Definition Two and Equation Four are on page two.",
+        "locator": "Section Three, page twelve, Conjecture Two. Section Three, page six, Equation Seven, whose special case on a fourteen-row one-column board refutes the conjecture. Definitions One and Two are on pages one and two respectively.",
         "path": "README.md",
-        "prior_credit": "Richard J. Mathar posed the conjecture and gave a regular packing in Figure Three. His exact single-column formula in Equation Seven yields a counterexample to the conjecture as stated.",
-        "revision": "f93391b85bd7d7e95bf19dac2a5d55a3194d3c6b",
-        "sha256": "614b59c00f1b599be01b7614b99f5df679e5035614e653a8ab08d9c195d0aff5"
+        "prior_credit": "Richard J. Mathar posed Conjecture Two and supplied the regular packing in Figure Three. His exact single-column formula in Equation Seven gives a maximum of five on a fourteen-row one-column board. Conjecture Two gives four on that board, so the formula in the same version of the paper refutes the conjecture.",
+        "revision": "2f7a3d953c379ae252d9a6413b12ec58446eabaa",
+        "sha256": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9"
       },
       "state": "preparing",
       "target_digest": "b7fd45a075fc12d2e6b2158085458fd7623ed5b80da754d52649536421974053"
