@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Mathar conjectured that for every pair of positive integers $r,c$ such that either $r\\equiv 2\\pmod 4$ and $c$ is odd, or $c\\equiv 2\\pmod 4$ and $r$ is odd, one has",
+      "id": "board-domain",
+      "lean_fragment": "  ∀ r c : ℕ,\n    ((r % 4 = 2 ∧ c % 2 = 1) ∨ (c % 4 = 2 ∧ r % 2 = 1)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The board consists of unit squares, and a domino covers two squares sharing an edge.",
+      "id": "domino-on-board",
+      "lean_fragment": "    let distance := fun (p q : ℕ × ℕ) => Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n    let attainable : Set ℕ := {d | ∃ placement : Finset (Finset (ℕ × ℕ)),\n      placement.card = d ∧\n      (∀ s ∈ placement, ∃ p q : ℕ × ℕ,\n        s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧ distance p q = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every square of one domino must be at Manhattan distance at least two from every square of each other domino. This excludes overlap and permits contact at a corner.",
+      "id": "non-bonding",
+      "lean_fragment": "(∀ s ∈ placement, ∀ t ∈ placement, s ≠ t →\n        ∀ p ∈ s, ∀ q ∈ t, 2 ≤ distance p q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $D(r,c,d)$ counts arrangements of exactly $d$ such dominoes. Each arrangement is a set of dominoes, and rotations and reflections of the board are counted separately when they give distinct placements.",
+      "id": "placement-count",
+      "lean_fragment": "let attainable : Set ℕ := {d | ∃ placement : Finset (Finset (ℕ × ℕ)),\n      placement.card = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\bar d(r,c)=\\max\\{d:D(r,c,d)>0\\}$ be the maximum number of non-bonding dominoes that can be placed on an $r\\times c$ rectangular board.",
+      "id": "attained-maximum",
+      "lean_fragment": "∃ m : ℕ, IsGreatest attainable m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\bar d(r,c)=\\frac{rc}{4}+\\frac12.$$",
+      "id": "rational-value",
+      "lean_fragment": "(m : ℚ) = (r : ℚ) * (c : ℚ) / 4 + 1 / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is false as stated. On a $14\\times 1$ board, five dominoes fit by starting them in rows $1,4,7,10,13$. Six would require at least seventeen rows because there must be an empty row between consecutive dominoes. Thus $\\bar d(14,1)=5$, while the conjectured expression gives $4$.",
+      "id": "single-column-boundary",
+      "lean_fragment": "  ∀ r c : ℕ,\n    ((r % 4 = 2 ∧ c % 2 = 1) ∨ (c % 4 = 2 ∧ r % 2 = 1)) →\n    let distance := fun (p q : ℕ × ℕ) => Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n    let attainable : Set ℕ := {d | ∃ placement : Finset (Finset (ℕ × ℕ)),\n      placement.card = d ∧\n      (∀ s ∈ placement, ∃ p q : ℕ × ℕ,\n        s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧ distance p q = 1) ∧\n      (∀ s ∈ placement, ∀ t ∈ placement, s ≠ t →\n        ∀ p ∈ s, ∀ q ∈ t, 2 ≤ distance p q)}\n    ∃ m : ℕ, IsGreatest attainable m ∧ (m : ℚ) = (r : ℚ) * (c : ℚ) / 4 + 1 / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2f7a3d953c379ae252d9a6413b12ec58446eabaa",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies an attainable maximum under the paper's placement rules and expresses the conjectured value over the rationals. The single-column formula implies that five dominoes fit on the counterexample board, where the conjecture predicts four.",
+      "credit": "Richard J. Mathar posed Conjecture Two and described the regular packing in Figure Three. His single-column formula in Equation Seven of the same paper gives a complete counterexample on a board with fourteen rows and one column.",
+      "motivation": "The question asks when a regular arrangement of non-bonding dominoes fills a rectangle as densely as possible. A single-column example shows that the same placement rule can allow a denser arrangement.",
+      "statement": "Let $\\bar d(r,c)=\\max\\{d:D(r,c,d)>0\\}$ be the maximum number of non-bonding dominoes that can be placed on an $r\\times c$ rectangular board. Mathar conjectured that for every pair of positive integers $r,c$ such that either $r\\equiv 2\\pmod 4$ and $c$ is odd, or $c\\equiv 2\\pmod 4$ and $r$ is odd, one has\n$$\\bar d(r,c)=\\frac{rc}{4}+\\frac12.$$\n\nThe conjecture is false as stated. On a $14\\times 1$ board, five dominoes fit by starting them in rows $1,4,7,10,13$. Six would require at least seventeen rows because there must be an empty row between consecutive dominoes. Thus $\\bar d(14,1)=5$, while the conjectured expression gives $4$.",
+      "title": "Mathar’s Conjecture Two on maximum non-bonding domino packing"
+    },
+    "zh": {
+      "contribution": "形式化陈述规定棋盘范围和骨牌之间的距离，要求最大块数可以达到，并在有理数中写出猜想值。原文结果给出的反例能摆五块，猜想在这块棋盘上给出的值为四。",
+      "credit": "Richard J. Mathar 提出猜想二，并在图三说明规则摆法。同版论文的式七给出单列棋盘的精确最大值，据此可在十四行一列的棋盘上完整否证猜想。",
+      "motivation": "原题询问规则摆法能否在指定边长奇偶性的矩形棋盘上达到非共边骨牌的最大摆放数。单列反例说明，同样的摆放规则有时允许摆下更多骨牌。",
+      "statement": "设 $\\bar d(r,c)=\\max\\{d:D(r,c,d)>0\\}$ 为 $r\\times c$ 矩形棋盘上可摆放的非共边骨牌的最大块数。Mathar 猜想，对任意正整数 $r,c$，若 $r\\equiv 2\\pmod 4$ 且 $c$ 为奇数，或 $c\\equiv 2\\pmod 4$ 且 $r$ 为奇数，则\n$$\\bar d(r,c)=\\frac{rc}{4}+\\frac12.$$\n\n原猜想有反例。在 $14\\times 1$ 的棋盘上，分别从第 $1,4,7,10,13$ 行开始可摆放五块骨牌。相邻的两块骨牌之间必须隔一空行，六块骨牌至少需要十七行。因此 $\\bar d(14,1)=5$，而猜想公式给出 $4$。",
+      "title": "Mathar 关于非共边骨牌最大摆放数的猜想二"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224650-8B96-MatharMaximumNonBondingDominoPackingConjectureTwo",
+  "review_scope": {
+    "boundary_cases": "The odd side can be one in either orientation. In particular, fourteen rows and one column satisfy the hypotheses, and Equation Seven gives a maximum of five where the conjecture predicts four. Zero dimensions fail the stated residue assumptions.",
+    "correspondence": {
+      "conclusion": "For each board in that domain, the target asserts an attained largest natural packing size, equal in the rationals to one quarter of the area plus one half.",
+      "correspondence": "The inner finite sets are dominoes and the outer finite set is a placement. The formal conditions check the same grid bounds and distances as the paper. Existence of a placement captures positivity of the count, and IsGreatest requires both attainability and an upper bound.",
+      "definitions": "A domino is an unordered set of two edge-adjacent squares on the board. Distinct dominoes are mutually non-bonding when every pair of squares across them has Manhattan distance at least two. A size is attainable exactly when the paper's arrangement count is positive.",
+      "hypotheses": "The board sides are positive integers. An odd multiple of two is congruent to two modulo four. The other side is odd, and the disjunction permits either order.",
+      "reviewer": "site-review-nEhUzrk-Q6jPiyuMI4oqUSXrhWjoHcf8RJr8tvTd3Qk",
+      "scope": "The assertion is exactly the positive formulation of Conjecture Two, with the sides interchangeable and side length one allowed. The manuscript's separate counterexample uses Mathar's Equation Seven and explains the direction of a future disproof.",
+      "source_statement": "Richard J. Mathar's 2024 preprint, Section Three on page twelve, states Conjecture Two for every rectangle with one side an odd multiple of two and the other side odd. Section One defines the arrangement count and maximum."
+    },
+    "dependencies": "The Lean statement uses Mathlib for finite sets, natural distances, greatest elements and rational arithmetic. The correspondence follows from Mathar's placement and maximum definitions. The single-column equation is literature evidence for the disproof direction.",
+    "domains": "Rows and columns are natural lengths. The residue assumptions force each dimension to be positive. Coordinates count from zero up to the respective length, and the packing size is a natural number whose equality with the proposed value is expressed in the rationals.",
+    "nonvacuity": "The parity hypotheses are satisfied by genuine boards, including the fourteen-row single column. On each admissible finite board the empty placement is legal and the set of attainable sizes is bounded by the finite collection of legal dominoes.",
+    "preparer": "site-publication-2f7a3d953c379ae252d9a6413b12ec58446eabaa",
+    "reviewer": "site-review-nEhUzrk-Q6jPiyuMI4oqUSXrhWjoHcf8RJr8tvTd3Qk",
+    "source_sha256": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9",
+    "target_digest": "b7fd45a075fc12d2e6b2158085458fd7623ed5b80da754d52649536421974053"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. Mathar"
+    ],
+    "locator": "Section Three, page twelve, Conjecture Two. Section Three, page six, Equation Seven, whose special case on a fourteen-row one-column board refutes the conjecture. Definitions One and Two are on pages one and two respectively.",
+    "path": "README.md",
+    "prior_credit": "Richard J. Mathar posed Conjecture Two and supplied the regular packing in Figure Three. His exact single-column formula in Equation Seven gives a maximum of five on a fourteen-row one-column board. Conjecture Two gives four on that board, so the formula in the same version of the paper refutes the conjecture.",
+    "revision": "2f7a3d953c379ae252d9a6413b12ec58446eabaa",
+    "sha256": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9"
+  },
+  "source_digest": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9",
+  "sources": {
+    "README.md": {
+      "sha256": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ r c : ℕ,\n    ((r % 4 = 2 ∧ c % 2 = 1) ∨ (c % 4 = 2 ∧ r % 2 = 1)) →\n    let distance := fun (p q : ℕ × ℕ) => Nat.dist p.1 q.1 + Nat.dist p.2 q.2\n    let attainable : Set ℕ := {d | ∃ placement : Finset (Finset (ℕ × ℕ)),\n      placement.card = d ∧\n      (∀ s ∈ placement, ∃ p q : ℕ × ℕ,\n        s = {p, q} ∧ p.1 < r ∧ p.2 < c ∧ q.1 < r ∧ q.2 < c ∧ distance p q = 1) ∧\n      (∀ s ∈ placement, ∀ t ∈ placement, s ≠ t →\n        ∀ p ∈ s, ∀ q ∈ t, 2 ≤ distance p q)}\n    ∃ m : ℕ, IsGreatest attainable m ∧ (m : ℚ) = (r : ℚ) * (c : ℚ) / 4 + 1 / 2\n",
+    "state": "preparing",
+    "target_digest": "b7fd45a075fc12d2e6b2158085458fd7623ed5b80da754d52649536421974053"
+  },
+  "target_id": "proposition"
+}

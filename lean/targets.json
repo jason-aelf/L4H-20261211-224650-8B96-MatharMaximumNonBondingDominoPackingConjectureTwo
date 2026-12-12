@@ -24,6 +24,30 @@
           "value": "这条猜想考察边长满足指定奇偶条件的矩形棋盘上的精确最大摆放数。反例表明，论文中的规则摆法在该范围内未必达到最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The odd side can be one in either orientation. In particular, fourteen rows and one column satisfy the hypotheses, and Equation Seven gives a maximum of five where the conjecture predicts four. Zero dimensions fail the stated residue assumptions.",
+        "correspondence": {
+          "conclusion": "For each board in that domain, the target asserts an attained largest natural packing size, equal in the rationals to one quarter of the area plus one half.",
+          "correspondence": "The inner finite sets are dominoes and the outer finite set is a placement. The formal conditions check the same grid bounds and distances as the paper. Existence of a placement captures positivity of the count, and IsGreatest requires both attainability and an upper bound.",
+          "definitions": "A domino is an unordered set of two edge-adjacent squares on the board. Distinct dominoes are mutually non-bonding when every pair of squares across them has Manhattan distance at least two. A size is attainable exactly when the paper's arrangement count is positive.",
+          "hypotheses": "The board sides are positive integers. An odd multiple of two is congruent to two modulo four. The other side is odd, and the disjunction permits either order.",
+          "reviewer": "site-review-nEhUzrk-Q6jPiyuMI4oqUSXrhWjoHcf8RJr8tvTd3Qk",
+          "scope": "The assertion is exactly the positive formulation of Conjecture Two, with the sides interchangeable and side length one allowed. The manuscript's separate counterexample uses Mathar's Equation Seven and explains the direction of a future disproof.",
+          "source_statement": "Richard J. Mathar's 2024 preprint, Section Three on page twelve, states Conjecture Two for every rectangle with one side an odd multiple of two and the other side odd. Section One defines the arrangement count and maximum."
+        },
+        "dependencies": "The Lean statement uses Mathlib for finite sets, natural distances, greatest elements and rational arithmetic. The correspondence follows from Mathar's placement and maximum definitions. The single-column equation is literature evidence for the disproof direction.",
+        "domains": "Rows and columns are natural lengths. The residue assumptions force each dimension to be positive. Coordinates count from zero up to the respective length, and the packing size is a natural number whose equality with the proposed value is expressed in the rationals.",
+        "evidence": {
+          "audit_sha256": "2e064e9050f9d3439f93cd0e9b3314d2419b3bb529ad6265c3af975a80b7aff6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3f66c25588c82beb87bde3cbe2c23479e97b7f6771010cc62f84807e73e6c4f"
+        },
+        "nonvacuity": "The parity hypotheses are satisfied by genuine boards, including the fourteen-row single column. On each admissible finite board the empty placement is legal and the set of attainable sizes is bounded by the finite collection of legal dominoes.",
+        "preparer": "site-publication-2f7a3d953c379ae252d9a6413b12ec58446eabaa",
+        "reviewer": "site-review-nEhUzrk-Q6jPiyuMI4oqUSXrhWjoHcf8RJr8tvTd3Qk",
+        "source_sha256": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9",
+        "target_digest": "b7fd45a075fc12d2e6b2158085458fd7623ed5b80da754d52649536421974053"
+      },
       "source": {
         "authors": [
           "Richard J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "2f7a3d953c379ae252d9a6413b12ec58446eabaa",
         "sha256": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7fd45a075fc12d2e6b2158085458fd7623ed5b80da754d52649536421974053"
     }
   }
