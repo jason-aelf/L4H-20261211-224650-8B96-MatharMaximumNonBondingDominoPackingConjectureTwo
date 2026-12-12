@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The residue conditions exclude zero lengths and allow the odd length to be one.",
+      "clause": "board-domain",
+      "conclusion": "For each admissible pair the consequent is the same attained-maximum equation.",
+      "definitions": "An odd multiple of two is a natural length with remainder two modulo four.",
+      "dependencies": "Natural remainder expresses the parity hypotheses directly in the target.",
+      "hypotheses": "The other side must be odd, and either ordering of these two conditions is allowed.",
+      "nonvacuity": "Fourteen rows and one column provide an instance of the first disjunct.",
+      "quantifiers": "Every pair of side lengths is universally quantified before the parity implication.",
+      "scope_and_credit": "Mathar states this domain on page twelve and illustrates both orientations in the explanation of Figure Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance one forces distinct squares and allows a domino to fit vertically on a single column.",
+      "clause": "domino-on-board",
+      "conclusion": "The Lean condition requires each packed domino to cover exactly two grid squares sharing an edge.",
+      "definitions": "The unordered set formed by those squares is one domino, and distance one is edge adjacency.",
+      "dependencies": "The sum of the two coordinate distances is Mathar's Manhattan distance on the grid.",
+      "hypotheses": "Each row coordinate is below the row count and each column coordinate is below the column count.",
+      "nonvacuity": "The board with two rows and one column admits a vertical domino on its two squares.",
+      "quantifiers": "Each member of a placement has two existentially specified natural-coordinate squares.",
+      "scope_and_credit": "This is the domino geometry given in Section One and used in Mathar's Definition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair of squares meeting only at a corner has distance two and meets the inequality.",
+      "clause": "non-bonding",
+      "conclusion": "A distance of at least two excludes shared squares and edge contact between distinct dominoes.",
+      "definitions": "The distance is the sum of the absolute differences of row and column coordinates.",
+      "dependencies": "The same coordinate distance used for edge adjacency is used for the between-domino restriction.",
+      "hypotheses": "Both dominoes belong to the same placement and the pairwise condition applies when they differ.",
+      "nonvacuity": "The empty placement and a singleton satisfy the pairwise rule, and separated dominoes can satisfy it together.",
+      "quantifiers": "For all distinct members of the placement, every square of either member is checked against every square of the other.",
+      "scope_and_credit": "The condition is Mathar's distance criterion in Section One and is applied across the full finite placement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty finite set gives size zero and agrees with the paper's unique empty arrangement.",
+      "clause": "placement-count",
+      "conclusion": "Existence of a legal placement of the specified size is equivalent to the arrangement count being positive.",
+      "definitions": "An arrangement is a finite set of dominoes in board coordinates, counted once for each distinct set.",
+      "dependencies": "Finite sets express unordered arrangements, while existential membership uses only whether the count is positive.",
+      "hypotheses": "All members obey the domino rule and every distinct pair obeys the non-bonding rule.",
+      "nonvacuity": "Different coordinate sets remain different even when related by a board symmetry.",
+      "quantifiers": "For each natural size, attainability means that some placement has exactly that cardinality.",
+      "scope_and_credit": "Mathar's Definition One supplies the count, and the explanation before Equation Three retains distinct symmetric placements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty placement makes zero attainable even on boards that cannot hold a domino.",
+      "clause": "attained-maximum",
+      "conclusion": "IsGreatest requires the candidate size to be attainable and every attainable size to be at most it.",
+      "definitions": "The attainable set consists of precisely the sizes for which the arrangement count is positive.",
+      "dependencies": "Greatest-element semantics implements the maximum in Mathar's Equation Four using the natural order.",
+      "hypotheses": "The board is finite and the placement and pairwise conditions govern membership in the attainable set.",
+      "nonvacuity": "The empty placement and the finite collection of possible dominoes yield a nonempty bounded set of sizes.",
+      "quantifiers": "The target asks for a greatest natural packing size on each board in the conjecture's domain.",
+      "scope_and_credit": "Definition Two concerns the maximum number of dominoes, including achievement of that number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For fourteen rows and one column the right hand side evaluates to the integer four.",
+      "clause": "rational-value",
+      "conclusion": "The greatest size is asserted to be the board area divided by four plus one half.",
+      "definitions": "The greatest size is a natural cardinality, and all three natural quantities are interpreted in the rationals for the equation.",
+      "dependencies": "Rational arithmetic preserves both divisions of the source formula before the sum is taken.",
+      "hypotheses": "The area is congruent to two modulo four under either branch, so the proposed rational value is integral.",
+      "nonvacuity": "The side-length hypotheses have instances and the integrality of the proposed value is consistent with a natural candidate.",
+      "quantifiers": "The rational equation applies to the greatest size for each board satisfying one of the two parity branches.",
+      "scope_and_credit": "Figure Three describes a regular placement, while Mathar's Conjecture Two claims the proposed size is maximal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Five vertical dominoes start in rows one, four, seven, ten and thirteen. Six would need at least seventeen rows.",
+      "clause": "single-column-boundary",
+      "conclusion": "Mathar's exact single-column formula yields five for this board, whereas the conjectured equality prescribes four.",
+      "definitions": "A single-column domino occupies two consecutive rows, with a free row required between successive dominoes.",
+      "dependencies": "The manuscript derives the counterexample from the paper's exact single-column formula and checks its packing against the target's distance rule.",
+      "hypotheses": "Fourteen is an odd multiple of two and one is odd, so this board satisfies the first parity branch.",
+      "nonvacuity": "The explicit legal placement of five is sufficient to contradict a claimed greatest size of four.",
+      "quantifiers": "The universal quantifier covers the single-column case and a single admissible board suffices for a disproof.",
+      "scope_and_credit": "Mathar supplied Equation Seven on page six and posed the universal equality on page twelve. The target states that equality for independent proof or disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3f66c25588c82beb87bde3cbe2c23479e97b7f6771010cc62f84807e73e6c4f",
+  "repository": "lean4human/L4H-20261211-224650-8B96-MatharMaximumNonBondingDominoPackingConjectureTwo",
+  "reviewer_operation": "site-review-nEhUzrk-Q6jPiyuMI4oqUSXrhWjoHcf8RJr8tvTd3Qk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Mathar's Conjecture Two on page twelve supplies both parity branches and the exact maximum equation. Definitions One and Two determine the placement, non-bonding rule, count and attained maximum. The frozen target accounts for each of these conditions. The manuscript references Equation Seven for a valid single-column counterexample to the universal assertion, and the neighboring numbered conjectures have independent scopes.",
+  "source_digest": "ce6f89c5248d384fcf11f50ad2bbd4db0e96900d5b4cfb5145946fd8af30d6b9",
+  "target_id": "proposition"
+}
